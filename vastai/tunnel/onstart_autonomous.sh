@@ -37,13 +37,13 @@ rclone lsd gdrive:airsim_farmland_scripts/ 2>&1 | head -3
 # 3. Pull the chain script
 mkdir -p /workspace
 cd /workspace
-rclone copy gdrive:airsim_farmland_scripts/autonomous_chain_v16.sh /workspace/ 2>&1 | tail -3
-chmod +x /workspace/autonomous_chain_v16.sh
-[ -f /workspace/autonomous_chain_v16.sh ] || { echo "FATAL: chain pull failed"; exit 1; }
+rclone copy gdrive:airsim_farmland_scripts/autonomous_chain_v17.sh /workspace/ 2>&1 | tail -3
+chmod +x /workspace/autonomous_chain_v17.sh
+[ -f /workspace/autonomous_chain_v17.sh ] || { echo "FATAL: chain pull failed"; exit 1; }
 
 # 4. Launch chain under nohup
-INSTANCE_ID="__INSTANCE_ID__" nohup /workspace/autonomous_chain_v16.sh \
-    > /workspace/v16_out.log 2>&1 &
+INSTANCE_ID="__INSTANCE_ID__" nohup /workspace/autonomous_chain_v17.sh \
+    > /workspace/v17_out.log 2>&1 &
 CHAIN_PID=$!
 disown $CHAIN_PID 2>/dev/null
 echo "  chain launched: pid $CHAIN_PID"
