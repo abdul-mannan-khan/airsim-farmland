@@ -1,0 +1,97 @@
+[2026-04-21T15:34:43Z] STAGE 0: installing prerequisites (Vulkan + EGL focus)
+[2026-04-21T15:35:32Z] ensuring NVIDIA Vulkan ICD is present
+[2026-04-21T15:35:32Z]   copied NVIDIA ICD from /etc/ to /usr/share/
+[2026-04-21T15:35:32Z]   removed conflicting mesa ICDs
+[2026-04-21T15:35:32Z] STAGE 0: GPU + Vulkan diagnostics
+GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-446e1f19-062f-bfec-9707-ecbe9acd2386)
+driver_version, name, memory.total [MiB]
+580.65.06, NVIDIA GeForce RTX 4090, 24564 MiB
+[2026-04-21T15:35:33Z] Vulkan ICD files:
+total 4
+drwxr-xr-x 2 root root  29 Apr 21 15:35 .
+drwxr-xr-x 7 root root 124 Apr 21 15:35 ..
+-rw-r--r-- 1 root root 140 Apr 21 15:35 nvidia_icd.json
+[2026-04-21T15:35:33Z] vulkaninfo summary:
+'DISPLAY' environment variable not set... skipping surface info
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.3.204
+
+
+Instance Extensions: count = 20
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+[2026-04-21T15:35:33Z]   Vulkan NVIDIA device detected — good
+[2026-04-21T15:35:33Z] EGL check:
+/usr/lib/x86_64-linux-gnu/libEGL.so
+/usr/lib/x86_64-linux-gnu/libEGL.so.1
+/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0
+/usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0
+/usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0.0.0
+[2026-04-21T15:35:33Z] STAGE 0 done
+[2026-04-21T15:35:35Z] STAGE 1: pulling pre-built runnable tarball (~18 GB)
+[2026-04-21T15:35:36Z]   source: gdrive:airsim_farmland_runnable/airsim_farmland_runnable.tar.zst
+Elapsed time:      9m56.3s
+Transferring:
+ *              airsim_farmland_runnable.tar.zst:100% /17.823Gi, 8.072Mi/s, 0sTransferred:   	   17.823 GiB / 17.823 GiB, 100%, 8.073 MiB/s, ETA 0s
+Transferred:            1 / 1, 100%
+Elapsed time:      9m56.3s
+[2026-04-21T15:45:34Z] extracting: /workspace/airsim_farmland_runnable.tar.zst
+[2026-04-21T15:48:27Z]   UnrealEditor: 
+[2026-04-21T15:48:27Z]   Farmland.uproject: present
+[2026-04-21T15:48:27Z] STAGE 1 done
+[2026-04-21T15:48:29Z] STAGE 2: user + AirSim config
+[2026-04-21T15:48:29Z]   chowning /workspace to ue (fixes DDC permission crash)
+[2026-04-21T15:48:32Z]   clearing stale DDC from tarball (will be rebuilt for this GPU)
+[2026-04-21T15:48:32Z] STAGE 2 done
+[2026-04-21T15:48:32Z] STAGE 3: -nullrhi sanity check (project loads at all?)
+[2026-04-21T15:50:32Z]   nullrhi boot SUCCESS — project loads correctly
+[2026-04-21T15:50:34Z] STAGE 3 done
+[2026-04-21T15:50:36Z] STAGE 4: headless render attempt
+[2026-04-21T15:50:36Z]   [A] trying -RenderOffScreen -vulkan
+[2026-04-21T15:52:36Z]   [A] [120s] last_log: [2026.04.21-15.52.08:400][  0]LogShaderCompilers: Display: Worker (4/24) finished batch of 10 jobs in 60.119s, FClustere
+[2026-04-21T15:54:37Z]   [A] [240s] last_log: [2026.04.21-15.52.08:400][  0]LogShaderCompilers: Display: Worker (4/24) finished batch of 10 jobs in 60.119s, FClustere
+[2026-04-21T15:56:37Z]   [A] [360s] last_log: LogConfig: No local boot hotfix file found at: [../../../Engine/Programs/ShaderCompileWorker/Saved/PersistentDownloadDir
+[2026-04-21T15:58:37Z]   [A] [480s] last_log: LogConfig: No local boot hotfix file found at: [../../../Engine/Programs/ShaderCompileWorker/Saved/PersistentDownloadDir
+[2026-04-21T16:00:37Z]   [A] [600s] last_log: LogConfig: No local boot hotfix file found at: [../../../Engine/Programs/ShaderCompileWorker/Saved/PersistentDownloadDir
+[2026-04-21T16:02:07Z]   [A] WORLD LOADED at ~690s!
+[2026-04-21T16:02:07Z]   [A] world is up — letting simulation run for 90s before capture
+[2026-04-21T16:04:00Z]   Strategy A (-RenderOffScreen -vulkan) succeeded
+[2026-04-21T16:04:00Z]   no frames from -RenderOffScreen — world loaded but no capture
+[2026-04-21T16:04:00Z]   falling through to strategy B for screen capture
+[2026-04-21T16:04:00Z]   [B] trying Xvfb + -vulkan
+[2026-04-21T16:04:19Z]   [B] WORLD LOADED at ~15s!
+[2026-04-21T16:04:19Z]   [B] world is up — running 90s then capturing 60s demo
+[libx264 @ 0x562f04881640] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 11% 35% 25%  4%  6%  4%  8%  2%  6%
+[libx264 @ 0x562f04881640] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 11% 51% 10%  3%  5%  2%  9%  1%  9%
+[libx264 @ 0x562f04881640] i8c dc,h,v,p: 54% 30% 11%  5%
+[libx264 @ 0x562f04881640] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x562f04881640] kb/s:102.82
+[2026-04-21T16:06:56Z]   Strategy B (Xvfb + -vulkan) succeeded
+[2026-04-21T16:06:56Z] STAGE 4 done — RENDER_OK=1  DEMO_FILE=/workspace/farmland_demo_v6b.mp4
+[2026-04-21T16:06:58Z] STAGE 5: uploading all results
+[2026-04-21T16:06:58Z]   demo file: /workspace/farmland_demo_v6b.mp4 (776K)
+[2026-04-21T16:07:04Z] STAGE 5 done
+[2026-04-21T16:07:04Z] === ALL V6 STAGES COMPLETE (RENDER_OK=1) ===
+[2026-04-21T16:07:04Z] === SELF-DESTROY (reason: all_done) ===

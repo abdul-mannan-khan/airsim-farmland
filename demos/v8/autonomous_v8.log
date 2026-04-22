@@ -1,0 +1,36 @@
+[2026-04-22T10:24:34Z] STAGE 0: apt + NVIDIA Vulkan ICD
+[2026-04-22T10:25:05Z] STAGE 0: GPU + Vulkan check
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 590.48.01, 24564 MiB
+	apiVersion         = 4211013 (1.4.325)
+	driverVersion      = 2475425856 (0x938c0040)
+	deviceName         = NVIDIA GeForce RTX 4090
+[2026-04-22T10:25:05Z] STAGE 0 done
+[2026-04-22T10:25:05Z] STAGE 1: downloading prebuilt AirSim environment
+[2026-04-22T10:25:05Z]   trying Africa_Savannah
+753664K ........ ........ ........ ........ 72%  110M 3s
+786432K ........ ........ ........ ........ 75%  110M 3s
+819200K ........ ........ ........ ........ 78% 90.4M 3s
+851968K ........ ........ ........ ........ 81% 76.3M 2s
+884736K ........ ........ ........ ........ 84% 80.4M 2s
+917504K ........ ........ ........ ........ 87%  109M 1s
+950272K ........ ........ ........ ........ 90% 70.1M 1s
+983040K ........ ........ ........ ........ 93% 75.4M 1s
+1015808K ........ ........ ........ ........ 96%  126M 0s
+1048576K ........ ........ ........ ....... 100% 83.2M=12s[2026-04-22T10:25:17Z]   downloaded Africa_Savannah (1107099894 bytes) — extracting
+[2026-04-22T10:25:43Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T10:25:43Z]   selected environment: Africa_Savannah  (root: /workspace/Africa_Savannah/LinuxNoEditor)
+[2026-04-22T10:25:43Z] STAGE 1 done
+[2026-04-22T10:25:44Z] STAGE 2: AirSim settings.json
+[2026-04-22T10:25:45Z] STAGE 2 done
+[2026-04-22T10:25:45Z] STAGE 3: launching Africa_Savannah headless + 60 s capture
+[2026-04-22T10:25:45Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T10:25:54Z]   UE exited at ~5s
+[2026-04-22T10:25:54Z]   world did not load in 5 min
+[2026-04-22T10:25:57Z] STAGE 3 done — WORLD_OK=0
+[2026-04-22T10:26:00Z] STAGE 4: uploading results
+[2026-04-22T10:26:00Z]   WARNING: no usable demo produced
+[2026-04-22T10:26:00Z] STAGE 4 done
+[2026-04-22T10:26:00Z] STAGE 4.5: uploading environment metadata
+[2026-04-22T10:26:02Z] === ALL V8 STAGES COMPLETE (RENDER_OK=0, ENV=Africa_Savannah) ===
+[2026-04-22T10:26:02Z] === SELF-DESTROY (reason: all_done) ===

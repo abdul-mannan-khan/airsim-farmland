@@ -1,0 +1,26 @@
+# Build / cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Big binaries that live elsewhere (gdrive)
+demos/v*/farmland_env_*.tar.zst
+demos/v*/*.tar.zst
+*.tar.zst
+
+# Local secrets (we have PAT in memory; do NOT commit)
+.env
+*.pem
+*_api_key
+known_hosts*
+
+# Temp resume / monitor state
+/tmp/

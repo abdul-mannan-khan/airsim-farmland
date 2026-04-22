@@ -1,0 +1,44 @@
+[2026-04-22T10:45:27Z] STAGE 0: apt + NVIDIA Vulkan ICD
+[2026-04-22T10:45:56Z] xdg-user-dir DOCUMENTS -> /root/Documents
+[2026-04-22T10:45:56Z] STAGE 0: GPU + Vulkan check
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 580.95.05, 24564 MiB
+	apiVersion         = 4211000 (1.4.312)
+	driverVersion      = 2434253120 (0x9117c140)
+	deviceName         = NVIDIA GeForce RTX 4090
+[2026-04-22T10:45:57Z] STAGE 0 done
+[2026-04-22T10:45:57Z] STAGE 1: downloading prebuilt AirSim environment
+[2026-04-22T10:45:57Z]   trying Africa_Savannah
+753664K ........ ........ ........ ........ 72% 30.2M 8s
+786432K ........ ........ ........ ........ 75% 33.8M 7s
+819200K ........ ........ ........ ........ 78% 30.9M 6s
+851968K ........ ........ ........ ........ 81% 29.1M 5s
+884736K ........ ........ ........ ........ 84% 30.4M 5s
+917504K ........ ........ ........ ........ 87% 36.4M 4s
+950272K ........ ........ ........ ........ 90% 64.2M 3s
+983040K ........ ........ ........ ........ 93% 53.3M 2s
+1015808K ........ ........ ........ ........ 96% 69.7M 1s
+1048576K ........ ........ ........ ....... 100% 53.1M=29s[2026-04-22T10:46:26Z]   downloaded Africa_Savannah (1107099894 bytes) — extracting
+[2026-04-22T10:46:47Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T10:46:47Z]   selected environment: Africa_Savannah  (root: /workspace/Africa_Savannah/LinuxNoEditor)
+[2026-04-22T10:46:47Z] STAGE 1 done
+[2026-04-22T10:46:49Z] STAGE 2: AirSim settings.json + filesystem priming
+[2026-04-22T10:46:49Z]   HOME=/root, Documents=/root/Documents, settings.json written:
+    {
+      "SettingsVersion": 2.0,
+      "SimMode": "ComputerVision",
+      "ClockType": "SteppableClock",
+      "ViewMode": "NoDisplay"
+    }
+[2026-04-22T10:46:49Z] STAGE 2 done
+[2026-04-22T10:46:49Z] STAGE 3: launching Africa_Savannah headless + 60 s capture
+[2026-04-22T10:46:49Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T10:46:58Z]   UE exited at ~5s
+[2026-04-22T10:46:58Z]   world did not load in 5 min
+[2026-04-22T10:47:01Z] STAGE 3 done — WORLD_OK=0
+[2026-04-22T10:47:39Z] STAGE 4: uploading results
+[2026-04-22T10:47:39Z]   WARNING: no usable demo produced
+[2026-04-22T10:47:39Z] STAGE 4 done
+[2026-04-22T10:47:39Z] STAGE 4.5: uploading environment metadata
+[2026-04-22T10:47:41Z] === ALL V9 STAGES COMPLETE (RENDER_OK=0, ENV=Africa_Savannah) ===
+[2026-04-22T10:47:41Z] === SELF-DESTROY (reason: all_done) ===

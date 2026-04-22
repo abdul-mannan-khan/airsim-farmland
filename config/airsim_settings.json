@@ -1,0 +1,202 @@
+{
+  "SeeDocsAt": "https://github.com/Microsoft/AirSim/blob/main/docs/settings.md",
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "ViewMode": "SpringArmChase",
+
+  "ClockSpeed": 1.0,
+  "LocalHostIp": "127.0.0.1",
+  "LogMessagesVisible": true,
+  "RecordUIVisible": true,
+
+  "Vehicles": {
+    "FarmlandDrone": {
+      "VehicleType": "SimpleFlight",
+      "DefaultVehicleState": "Armed",
+      "AutoCreate": true,
+      "PawnBP": "DefaultQuadrotor",
+      "Position": {"X": 0, "Y": 0, "Z": -50},
+      "Rotation": {"Yaw": 0, "Pitch": 0, "Roll": 0},
+      "EnableCollisions": true,
+      "EnableCollisionPassthrouhOnMove": false,
+
+      "Cameras": {
+        "RGB_Camera": {
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 1024,
+              "Height": 768,
+              "FOV_Degrees": 90,
+              "AutoExposureSpeed": 100,
+              "AutoExposureBias": 0,
+              "AutoExposureMaxBrightness": 0.64,
+              "AutoExposureMinBrightness": 0.03,
+              "MotionBlurAmount": 0,
+              "TargetGamma": 1.0
+            }
+          ],
+          "X": 0.30, "Y": 0, "Z": -0.20,
+          "Pitch": -15, "Roll": 0, "Yaw": 0
+        },
+
+        "Depth_Camera": {
+          "CaptureSettings": [
+            {
+              "ImageType": 2,
+              "Width": 1024,
+              "Height": 768,
+              "FOV_Degrees": 90
+            }
+          ],
+          "X": 0.30, "Y": 0, "Z": -0.20,
+          "Pitch": -15, "Roll": 0, "Yaw": 0
+        },
+
+        "Segmentation_Camera": {
+          "CaptureSettings": [
+            {
+              "ImageType": 5,
+              "Width": 1024,
+              "Height": 768,
+              "FOV_Degrees": 90
+            }
+          ],
+          "X": 0.30, "Y": 0, "Z": -0.20,
+          "Pitch": -15, "Roll": 0, "Yaw": 0
+        },
+
+        "Multispectral_Camera": {
+          "CaptureSettings": [
+            {
+              "ImageType": 1,
+              "Width": 1024,
+              "Height": 768,
+              "FOV_Degrees": 90
+            }
+          ],
+          "X": 0.30, "Y": 0, "Z": -0.20,
+          "Pitch": -15, "Roll": 0, "Yaw": 0
+        }
+      },
+
+      "Sensors": {
+        "GPS": {
+          "SensorType": 3,
+          "Enabled": true,
+          "EphTimeConstant": 0.9,
+          "EpvTimeConstant": 0.9,
+          "EphInitial": 25,
+          "EpvInitial": 25,
+          "EphFinal": 0.1,
+          "EpvFinal": 0.1,
+          "EphMin3d": 3.0,
+          "EphMin2d": 4.0,
+          "UpdateLatency": 0.2,
+          "UpdateFrequency": 50,
+          "StartupDelay": 1
+        },
+
+        "IMU": {
+          "SensorType": 2,
+          "Enabled": true,
+          "AngularRandomWalk": 0.3,
+          "GyroBiasStabilityTau": 500.0,
+          "GyroBiasStability": 4.6e-5,
+          "VelocityRandomWalk": 0.24,
+          "AccelBiasStabilityTau": 800.0,
+          "AccelBiasStability": 36e-4
+        },
+
+        "Magnetometer": {
+          "SensorType": 4,
+          "Enabled": true,
+          "NoiseSigma": 0.005,
+          "ScaleFactor": 1.0,
+          "NoiseBias": 0.0,
+          "UpdateLatency": 0.0,
+          "UpdateFrequency": 50
+        },
+
+        "Barometer": {
+          "SensorType": 5,
+          "Enabled": true,
+          "ReferenceTemperature": 15.0,
+          "PressureFactorSigma": 0.0001825,
+          "PressureFactorTau": 3600.0,
+          "UncorrelatedNoiseSigma": 2.7,
+          "UpdateLatency": 0.0,
+          "UpdateFrequency": 50
+        },
+
+        "Distance": {
+          "SensorType": 6,
+          "Enabled": true,
+          "MinDistance": 0.2,
+          "MaxDistance": 40,
+          "X": 0, "Y": 0, "Z": -1,
+          "Pitch": 90, "Roll": 0, "Yaw": 0
+        }
+      }
+    }
+  },
+
+  "Weather": {
+    "WeatherEnabled": true,
+    "Rain": 0.0,
+    "Snow": 0.0,
+    "MapRange": 0.5,
+    "WindSpeed": 2.5,
+    "WindDirection": 45.0,
+    "WeatherParameter1": 0.0,
+    "WeatherParameter2": 0.0,
+    "WeatherParameter3": 0.0
+  },
+
+  "TimeOfDay": {
+    "Enabled": true,
+    "StartDateTime": "2024-06-15 10:00:00",
+    "CelestialClockSpeed": 1.0,
+    "UpdateIntervalSecs": 60,
+    "MoveSun": true
+  },
+
+  "CameraDefaults": {
+    "CaptureSettings": [
+      {
+        "ImageType": 0,
+        "Width": 1024,
+        "Height": 768,
+        "FOV_Degrees": 90
+      }
+    ],
+    "Gimbal": {
+      "Stabilization": 0.0,
+      "Pitch": {"Min": -120, "Max": 120},
+      "Roll": {"Min": -120, "Max": 120},
+      "Yaw": {"Min": -120, "Max": 120}
+    }
+  },
+
+  "OriginGeopoint": {
+    "Latitude": 40.267888,
+    "Longitude": -86.075043,
+    "Altitude": 187
+  },
+
+  "Physics": {
+    "PhysicsEngineName": "FastPhysicsEngine",
+    "UseBulletPhysics": false,
+    "EnableGroundLock": true
+  },
+
+  "Recording": {
+    "RecordOnMove": false,
+    "RecordInterval": 0.05,
+    "RecordUIVisible": true,
+    "Cameras": ["RGB_Camera", "Depth_Camera"]
+  },
+
+  "SimMode": "Multirotor",
+  "ApiServerPort": 41451
+}

@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  airsim-farmland:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: airsim-farmland:latest
+    container_name: airsim_farmland_system
+
+    # GPU support
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=:0
+      - ROS_DOMAIN_ID=42
+      - START_AIRSIM=true
+
+    # Port mappings
+    ports:
+      - "8080:8080"    # noVNC web interface
+      - "5900:5900"    # VNC
+      - "41451:41451"  # AirSim API
+      - "14551:14551"  # MAVLink (if needed)
+
+    # Volume mappings
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./logs:/workspace/logs
+      - ./data:/workspace/data
+      - ./models:/workspace/models
+      - airsim_settings:/root/Documents/AirSim
+
+    # Resource limits
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+    # Network mode for better performance
+    network_mode: host
+
+    # Keep container running
+    tty: true
+    stdin_open: true
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: Separate AirSim container (if you have AirSim environment)
+  # airsim-env:
+  #   image: airsim-environment:latest  # Your custom AirSim environment
+  #   container_name: airsim_environment
+  #   runtime: nvidia
+  #   environment:
+  #     - DISPLAY=:0
+  #   ports:
+  #     - "41451:41451"
+  #   volumes:
+  #     - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+volumes:
+  airsim_settings:
+
+networks:
+  default:
+    driver: bridge

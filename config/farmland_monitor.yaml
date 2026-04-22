@@ -1,0 +1,199 @@
+# AirSim Farmland Monitor Configuration
+
+# Drone identification and mission parameters
+drone:
+  id: "farmland_drone_1"
+  type: "quadrotor"
+  max_payload_kg: 15.0
+  battery_capacity_mah: 22000
+  max_flight_time_min: 30.0
+  service_ceiling_m: 120.0
+
+# Mission parameters
+mission:
+  default_altitude_m: 30.0
+  min_altitude_m: 10.0
+  max_altitude_m: 100.0
+  default_speed_ms: 5.0
+  max_speed_ms: 15.0
+  coverage_overlap: 0.3
+  flight_pattern: "lawn_mower"  # Options: lawn_mower, spiral, grid, custom
+  return_home_battery_percent: 25.0
+  emergency_land_battery_percent: 15.0
+
+# Crop health detection parameters
+crop_detection:
+  crop_type: "corn"  # corn, wheat, soy, rice, cotton, etc.
+  analysis_level: "comprehensive"  # basic, detailed, comprehensive
+  vegetation_threshold: 0.4
+  disease_confidence_threshold: 0.7
+  min_crop_area_m2: 1.0
+  max_analysis_distance_m: 50.0
+  enable_ml_detection: true
+  ml_model_path: "/opt/models/crop_health_model.onnx"
+
+# Image processing parameters
+image_processing:
+  target_resolution_width: 1024
+  target_resolution_height: 768
+  gaussian_blur_sigma: 1.0
+  contrast_enhancement: true
+  noise_reduction: true
+  save_processed_images: true
+  image_quality_threshold: 0.6
+
+# Color thresholds for different crop conditions
+color_analysis:
+  healthy_green:
+    h_min: 35
+    h_max: 85
+    s_min: 50
+    s_max: 255
+    v_min: 50
+    v_max: 255
+
+  diseased_yellow:
+    h_min: 15
+    h_max: 35
+    s_min: 100
+    s_max: 255
+    v_min: 100
+    v_max: 255
+
+  stress_brown:
+    h_min: 5
+    h_max: 25
+    s_min: 50
+    s_max: 200
+    v_min: 20
+    v_max: 150
+
+# Disease detection parameters
+disease_detection:
+  enable_leaf_spot_detection: true
+  enable_rust_detection: true
+  enable_blight_detection: true
+  enable_pest_damage_detection: true
+  enable_nutrient_deficiency_detection: true
+  enable_water_stress_detection: true
+
+  # Specific disease models
+  models:
+    corn_leaf_blight: "/opt/models/corn_leaf_blight.onnx"
+    corn_rust: "/opt/models/corn_rust.onnx"
+    corn_smut: "/opt/models/corn_smut.onnx"
+
+# Spraying system parameters
+spraying:
+  tank_capacity_l: 10.0
+  min_spray_height_m: 2.0
+  max_spray_height_m: 5.0
+  optimal_spray_height_m: 3.0
+  spray_width_m: 3.0
+  droplet_size_microns: 200.0
+  max_wind_speed_ms: 8.0
+  buffer_zone_m: 5.0
+
+  # Available chemicals and their properties
+  chemicals:
+    fungicide_a:
+      type: "fungicide"
+      concentration_ppm: 500
+      application_rate_l_ha: 2.0
+      effectiveness_duration_hours: 168  # 1 week
+      weather_delay_hours: 4
+
+    insecticide_b:
+      type: "insecticide"
+      concentration_ppm: 300
+      application_rate_l_ha: 1.5
+      effectiveness_duration_hours: 336  # 2 weeks
+      weather_delay_hours: 6
+
+    fertilizer_c:
+      type: "fertilizer"
+      concentration_ppm: 1000
+      application_rate_l_ha: 5.0
+      effectiveness_duration_hours: 720  # 30 days
+      weather_delay_hours: 2
+
+# Safety and compliance parameters
+safety:
+  max_wind_speed_ms: 10.0
+  min_gps_satellites: 6
+  gps_accuracy_threshold_m: 2.0
+  return_to_home_triggers:
+    - low_battery
+    - high_wind
+    - gps_loss
+    - system_error
+
+  no_spray_conditions:
+    - wind_speed_above_threshold
+    - rain_detected
+    - temperature_below_5c
+    - temperature_above_35c
+    - near_water_bodies
+    - near_residential_areas
+
+# Environmental monitoring
+environment:
+  enable_weather_monitoring: true
+  weather_update_interval_sec: 300
+  enable_soil_moisture_estimation: false
+  enable_canopy_temperature: true
+
+  weather_thresholds:
+    max_wind_speed_ms: 8.0
+    min_temperature_c: 5.0
+    max_temperature_c: 35.0
+    max_humidity_percent: 95.0
+    rain_threshold_mm_hr: 0.5
+
+# Data logging and research
+data_logging:
+  enable_logging: true
+  log_directory: "/tmp/farmland_logs"
+  log_images: true
+  log_health_assessments: true
+  log_spray_commands: true
+  log_flight_data: true
+  log_environmental_data: true
+  compress_logs: true
+  max_log_size_mb: 1000
+  auto_upload_logs: false
+
+# Visualization parameters
+visualization:
+  publish_crop_health_markers: true
+  publish_spray_plan_markers: true
+  publish_flight_path: true
+  marker_lifetime_sec: 30.0
+  health_marker_scale: 1.0
+
+  # Color coding for health status
+  health_colors:
+    healthy: [0.0, 1.0, 0.0, 0.8]      # Green
+    diseased: [1.0, 0.0, 0.0, 0.8]     # Red
+    pest_damage: [1.0, 0.5, 0.0, 0.8]  # Orange
+    nutrient_deficiency: [1.0, 1.0, 0.0, 0.8]  # Yellow
+    water_stress: [0.5, 0.0, 1.0, 0.8] # Purple
+
+# Communication and networking
+communication:
+  ground_station_ip: "192.168.1.100"
+  ground_station_port: 14550
+  telemetry_rate_hz: 10.0
+  heartbeat_rate_hz: 1.0
+  enable_remote_control: true
+  emergency_communication:
+    satellite_backup: false
+    cellular_backup: true
+
+# Performance optimization
+performance:
+  max_concurrent_analyses: 2
+  image_processing_threads: 4
+  ml_inference_device: "gpu"  # cpu, gpu, tpu
+  cache_ml_results: true
+  max_cache_size_mb: 500

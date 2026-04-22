@@ -1,0 +1,14 @@
+-bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-bash: /root/.bash_profile: Permission denied
+bash: line 1: export: `[ue] HOME=/root Documents=/root DISPLAY=:99exec': not a valid identifier
+bash: line 1: export: `600': not a valid identifier
+bash: line 1: export: `/workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh': not a valid identifier
+bash: line 1: export: `-vulkan': not a valid identifier
+bash: line 1: export: `-ResX=1280': not a valid identifier
+bash: line 1: export: `-ResY=720': not a valid identifier
+bash: line 1: export: `-windowed': not a valid identifier
+bash: line 1: export: `-nosound': not a valid identifier
+bash: line 1: export: `-nosplash': not a valid identifier
+bash: line 1: export: `-unattended': not a valid identifier
+bash: line 1: export: `-nopause': not a valid identifier
+bash: line 1: export: `-log': not a valid identifier

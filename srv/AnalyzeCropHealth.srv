@@ -1,0 +1,17 @@
+# Service to analyze crop health from sensor data
+# Request
+sensor_msgs/Image rgb_image          # RGB image of crops
+sensor_msgs/Image depth_image        # Depth image (optional)
+sensor_msgs/Image multispectral_image # Multispectral image (optional)
+geometry_msgs/Point location         # GPS coordinates
+string crop_type                     # Type of crop being analyzed
+bool use_ml_model                    # Use machine learning model
+string analysis_level               # "basic", "detailed", "comprehensive"
+
+---
+# Response
+CropHealthArray health_assessment    # Detailed health assessment
+bool success                        # Analysis successful
+string message                      # Status/error message
+float32 processing_time_sec         # Time taken for analysis
+int32 areas_detected               # Number of crop areas detected

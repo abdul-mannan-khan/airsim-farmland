@@ -1,0 +1,16 @@
+# Service to update farmland map with new information
+# Request
+FarmlandMap updated_map             # Updated map data
+bool merge_with_existing           # Merge with existing data or replace
+string update_source               # Source of update ("drone", "manual", "satellite")
+string[] fields_to_update          # Specific fields to update (empty = all)
+bool validate_data                 # Perform data validation
+
+---
+# Response
+FarmlandMap final_map              # Final updated map
+bool success                       # Update successful
+string message                     # Status/error message
+string[] validation_warnings       # Data validation warnings
+string[] conflicts_detected        # Any data conflicts found
+builtin_interfaces/Time last_updated # Timestamp of last update

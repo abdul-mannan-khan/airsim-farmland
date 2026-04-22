@@ -1,0 +1,135 @@
+[2026-04-21T17:34:36Z] STAGE 0: installing prerequisites (Vulkan + EGL focus)
+[2026-04-21T17:35:03Z] ensuring NVIDIA Vulkan ICD is present
+[2026-04-21T17:35:03Z]   copied NVIDIA ICD from /etc/ to /usr/share/
+[2026-04-21T17:35:03Z]   removed conflicting mesa ICDs
+[2026-04-21T17:35:03Z] STAGE 0: GPU + Vulkan diagnostics
+GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-ac0c9bab-fef1-317b-9715-7492e14d3c7c)
+driver_version, name, memory.total [MiB]
+590.48.01, NVIDIA GeForce RTX 4090, 24564 MiB
+[2026-04-21T17:35:03Z] Vulkan ICD files:
+total 4
+drwxr-xr-x 2 root root  37 Apr 21 17:35 .
+drwxr-xr-x 7 root root 124 Apr 21 17:35 ..
+-rw-r--r-- 1 root root 140 Apr 21 17:35 nvidia_icd.json
+[2026-04-21T17:35:03Z] vulkaninfo summary:
+'DISPLAY' environment variable not set... skipping surface info
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+error: XDG_RUNTIME_DIR not set in the environment.
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.3.204
+
+
+Instance Extensions: count = 20
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+[2026-04-21T17:35:03Z]   Vulkan NVIDIA device detected — good
+[2026-04-21T17:35:03Z] EGL check:
+/usr/lib/x86_64-linux-gnu/libEGL.so
+/usr/lib/x86_64-linux-gnu/libEGL.so.1
+/usr/lib/x86_64-linux-gnu/libEGL.so.1.1.0
+/usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0
+/usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0.0.0
+[2026-04-21T17:35:03Z] STAGE 0 done
+[2026-04-21T17:35:05Z] STAGE 1: pulling pre-built runnable tarball (~18 GB)
+[2026-04-21T17:35:07Z]   source: gdrive:airsim_farmland_runnable/airsim_farmland_runnable.tar.zst
+Elapsed time:      4m30.3s
+Transferring:
+ *              airsim_farmland_runnable.tar.zst:100% /17.823Gi, 13.398Mi/s, 0sTransferred:   	   17.823 GiB / 17.823 GiB, 100%, 13.399 MiB/s, ETA 0s
+Transferred:            1 / 1, 100%
+Elapsed time:      4m30.7s
+[2026-04-21T17:40:14Z] extracting: /workspace/airsim_farmland_runnable.tar.zst
+[2026-04-21T17:43:02Z]   UnrealEditor: 
+[2026-04-21T17:43:02Z]   Farmland.uproject: present
+[2026-04-21T17:43:02Z] STAGE 1 done
+[2026-04-21T17:43:04Z] STAGE 2: user + AirSim config
+[2026-04-21T17:43:04Z]   chowning /workspace to ue (fixes DDC permission crash)
+[2026-04-21T17:43:09Z]   clearing stale DDC from tarball (will be rebuilt for this GPU)
+[2026-04-21T17:43:09Z] STAGE 2 done
+[2026-04-21T17:43:09Z] STAGE 2.5: patching DefaultEngine.ini with GameDefaultMap=/Game/Maps/Main
+[2026-04-21T17:43:09Z]   [GameMapsSettings] section missing — appending (THIS IS THE v6 BUG)
+[2026-04-21T17:43:09Z]   DefaultEngine.ini tail after patch:
+    bIncludeInShipping=False
+    bAllowExternalStartInShipping=False
+    bCompileAFSProject=False
+    bUseCompression=False
+    bLogFiles=False
+    bReportStats=False
+    ConnectionType=USBOnly
+    bUseManualIPAddress=False
+    ManualIPAddress=
+    
+    
+    [/Script/UnrealEd.AssetManagerSettings]
+    +PrimaryAssetTypesToScan=(PrimaryAssetType="AirSimAll",AssetBaseClass="/Script/Engine.Object",bHasBlueprintClasses=True,bIsEditorOnly=False,Directories=((Path="/AirSim")),SpecificAssets=,Rules=(Priority=-1,ApplyRecursively=True,CookRule=AlwaysCook))
+    
+    [/Script/EngineSettings.GameMapsSettings]
+    GameDefaultMap=/Game/Maps/Main
+    EditorStartupMap=/Game/Maps/Main
+    ServerDefaultMap=/Game/Maps/Main
+    TransitionMap=/Game/Maps/Main
+    GlobalDefaultGameMode=/Script/Engine.GameMode
+[2026-04-21T17:43:09Z]   WARNING: /workspace/Farmland/Content/Maps/Main.umap NOT FOUND — searching for any .umap in Farmland/Content
+[2026-04-21T17:43:09Z] STAGE 2.5 done
+[2026-04-21T17:43:27Z] STAGE 3: -nullrhi sanity check (does /Game/Maps/Main load?)
+[2026-04-21T17:43:40Z]   nullrhi boot SUCCESS — farmland Main map loads
+[2026-04-21T17:43:43Z] STAGE 3 done
+[2026-04-21T17:43:44Z] STAGE 4: headless render attempt
+[2026-04-21T17:43:44Z]   [A] trying -RenderOffScreen -vulkan
+[2026-04-21T17:45:45Z]   [A] [120s] last_log: sh: 1: xdg-user-dir: not found
+[2026-04-21T17:47:45Z]   [A] [240s] last_log: [2026.04.21-17.47.35:838][  0]LogShaderCompilers: Display: Worker (8/32) finished batch of 10 jobs in 64.973s, FTSRRejec
+[2026-04-21T17:49:45Z]   [A] [360s] last_log: LogConfig: No local boot hotfix file found at: [../../../Engine/Programs/ShaderCompileWorker/Saved/PersistentDownloadDir
+[2026-04-21T17:51:46Z]   [A] [480s] last_log: LogConfig: No local boot hotfix file found at: [../../../Engine/Programs/ShaderCompileWorker/Saved/PersistentDownloadDir
+[2026-04-21T17:53:46Z]   [A] [600s] last_log: LogConfig: No local boot hotfix file found at: [../../../Engine/Programs/ShaderCompileWorker/Saved/PersistentDownloadDir
+[2026-04-21T17:54:46Z]   [A] [660s] shaders: 
+[2026-04-21T17:54:51Z]   [A] UE exited at ~665s
+[2026-04-21T17:55:29Z]   Strategy A (-RenderOffScreen -vulkan) reached farmland map
+[2026-04-21T17:55:29Z]   no frames from -RenderOffScreen — world loaded but no capture
+[2026-04-21T17:55:29Z]   falling through to strategy B for screen capture
+[2026-04-21T17:55:29Z]   [B] trying Xvfb + -vulkan
+[2026-04-21T17:57:33Z]   [B] [120s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T17:59:33Z]   [B] [240s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T18:01:33Z]   [B] [360s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T18:03:33Z]   [B] [480s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T18:05:34Z]   [B] [600s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T18:07:34Z]   [B] [720s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T18:09:34Z]   [B] [840s] last_log: [2026.04.21-17.55.42:266][  0]LogUn
+[2026-04-21T18:10:41Z]   [C] trying Xvfb + -opengl4 (EGL)
+[2026-04-21T18:12:45Z]   [C] [120s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:14:45Z]   [C] [240s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:16:45Z]   [C] [360s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:18:45Z]   [C] [480s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:20:45Z]   [C] [600s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:22:45Z]   [C] [720s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:24:45Z]   [C] [840s] last_log: [2026.04.21-18.10.53:658][  0]LogMeshMerging: No distribute
+[2026-04-21T18:25:52Z] STAGE 4 done — RENDER_OK=0  DEMO_FILE=
+[2026-04-21T18:25:54Z] STAGE 5: uploading all results
+[2026-04-21T18:25:54Z]   WARNING: no demo file produced
+[2026-04-21T18:25:57Z] STAGE 5 done
+[2026-04-21T18:25:57Z] STAGE 5.5: uploading fixed environment snapshot
+tar: Content/Maps: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+[2026-04-21T18:25:58Z]   fix-pack: /workspace/farmland_env_fixed_v7.tar.zst (4.0K)
+[2026-04-21T18:26:01Z]   RENDER_OK=0 — uploaded as candidate only, not canonical
+[2026-04-21T18:26:01Z] STAGE 5.5 done
+[2026-04-21T18:26:01Z] === ALL V7 STAGES COMPLETE (RENDER_OK=0) ===
+[2026-04-21T18:26:01Z] === SELF-DESTROY (reason: all_done) ===

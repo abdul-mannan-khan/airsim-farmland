@@ -1,0 +1,53 @@
+[2026-04-22T11:45:28Z] STAGE 0: apt + NVIDIA Vulkan ICD
+-bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-bash: /root/.bash_profile: Permission denied
+Can't create dir /root/Desktop
+Can't create dir /root/Downloads
+Can't create dir /root/Templates
+Can't create dir /root/Public
+Can't create dir /root/Documents
+Can't create dir /root/Music
+Can't create dir /root/Pictures
+Can't create dir /root/Videos
+[2026-04-22T11:46:03Z] xdg-user-dir DOCUMENTS (as ue) -> -bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-bash: /root/.bash_profile: Permission denied
+/root
+[2026-04-22T11:46:03Z] STAGE 0: GPU + Vulkan check
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 590.48.01, 24564 MiB
+	apiVersion         = 4211013 (1.4.325)
+	driverVersion      = 2475425856 (0x938c0040)
+	deviceName         = NVIDIA GeForce RTX 4090
+[2026-04-22T11:46:04Z] STAGE 0 done
+[2026-04-22T11:46:04Z] STAGE 1: downloading prebuilt AirSim environment
+[2026-04-22T11:46:04Z]   trying Africa_Savannah
+753664K ........ ........ ........ ........ 72%  218M 1s
+786432K ........ ........ ........ ........ 75%  231M 1s
+819200K ........ ........ ........ ........ 78%  227M 1s
+851968K ........ ........ ........ ........ 81%  236M 1s
+884736K ........ ........ ........ ........ 84%  226M 1s
+917504K ........ ........ ........ ........ 87%  172M 1s
+950272K ........ ........ ........ ........ 90%  241M 0s
+983040K ........ ........ ........ ........ 93%  201M 0s
+1015808K ........ ........ ........ ........ 96%  219M 0s
+1048576K ........ ........ ........ ....... 100%  194M=4.8s[2026-04-22T11:46:09Z]   downloaded Africa_Savannah (1107099894 bytes) — extracting
+[2026-04-22T11:46:34Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T11:46:34Z]   selected environment: Africa_Savannah  (root: /workspace/Africa_Savannah/LinuxNoEditor)
+[2026-04-22T11:46:34Z] STAGE 1 done
+[2026-04-22T11:46:36Z] STAGE 2: AirSim settings.json + filesystem priming (as ue)
+-bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-bash: /root/.bash_profile: Permission denied
+bash: line 1: warning: here-document at line 1 delimited by end-of-file (wanted `SETTINGSEOF{')
+bash: line 1: /root/Documents/AirSim/settings.json: Permission denied
+[2026-04-22T11:46:36Z] STAGE 2 done
+[2026-04-22T11:46:36Z] STAGE 3: launching Africa_Savannah headless + 60 s capture
+[2026-04-22T11:46:36Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T11:46:45Z]   UE exited at ~5s
+[2026-04-22T11:46:45Z]   world did not load in 5 min
+[2026-04-22T11:46:48Z] STAGE 3 done — WORLD_OK=0
+[2026-04-22T11:46:52Z] STAGE 4: uploading results
+[2026-04-22T11:46:52Z]   WARNING: no usable demo produced
+[2026-04-22T11:46:52Z] STAGE 4 done
+[2026-04-22T11:46:52Z] STAGE 4.5: uploading environment metadata
+[2026-04-22T11:46:53Z] === ALL V10 STAGES COMPLETE (RENDER_OK=0, ENV=Africa_Savannah) ===
+[2026-04-22T11:46:53Z] === SELF-DESTROY (reason: all_done) ===

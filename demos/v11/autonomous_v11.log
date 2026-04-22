@@ -1,0 +1,80 @@
+[2026-04-22T11:54:53Z] STAGE 0: apt + NVIDIA Vulkan ICD
+-bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-bash: /root/.bash_profile: Permission denied
+Can't create dir /root/Desktop
+Can't create dir /root/Downloads
+Can't create dir /root/Templates
+Can't create dir /root/Public
+Can't create dir /root/Documents
+Can't create dir /root/Music
+Can't create dir /root/Pictures
+Can't create dir /root/Videos
+[2026-04-22T11:55:28Z] xdg-user-dir DOCUMENTS (as ue) -> -bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-bash: /root/.bash_profile: Permission denied
+/root
+[2026-04-22T11:55:28Z] STAGE 0: GPU + Vulkan check
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4090, 590.48.01, 24564 MiB
+	apiVersion         = 4211013 (1.4.325)
+	driverVersion      = 2475425856 (0x938c0040)
+	deviceName         = NVIDIA GeForce RTX 4090
+[2026-04-22T11:55:29Z] STAGE 0 done
+[2026-04-22T11:55:29Z] STAGE 1: downloading prebuilt AirSim environment
+[2026-04-22T11:55:29Z]   trying Africa_Savannah
+753664K ........ ........ ........ ........ 72%  374M 1s
+786432K ........ ........ ........ ........ 75%  374M 1s
+819200K ........ ........ ........ ........ 78%  377M 1s
+851968K ........ ........ ........ ........ 81%  378M 1s
+884736K ........ ........ ........ ........ 84%  377M 0s
+917504K ........ ........ ........ ........ 87%  129M 0s
+950272K ........ ........ ........ ........ 90%  397M 0s
+983040K ........ ........ ........ ........ 93%  402M 0s
+1015808K ........ ........ ........ ........ 96%  401M 0s
+1048576K ........ ........ ........ ....... 100%  400M=3.1s[2026-04-22T11:55:32Z]   downloaded Africa_Savannah (1107099894 bytes) — extracting
+[2026-04-22T11:55:57Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T11:55:57Z]   selected environment: Africa_Savannah  (root: /workspace/Africa_Savannah/LinuxNoEditor)
+[2026-04-22T11:55:57Z] STAGE 1 done
+[2026-04-22T11:55:59Z] STAGE 2: AirSim settings.json + filesystem priming (as ue)
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+HOME=/home/ue pwd=/workspace Documents=/home/ue
+settings.json:
+{
+  "SettingsVersion": 2.0,
+  "SimMode": "ComputerVision",
+  "ClockType": "SteppableClock",
+  "ViewMode": "NoDisplay"
+}
+ls ~/Documents/AirSim:
+total 4
+drwxrwxr-x 2 ue ue  35 Apr 22 11:55 .
+drwxr-xr-x 3 ue ue  28 Apr 22 11:55 ..
+-rw-rw-r-- 1 ue ue 120 Apr 22 11:55 settings.json
+[2026-04-22T11:55:59Z] STAGE 2 done
+[2026-04-22T11:55:59Z] STAGE 3: launching Africa_Savannah headless + 60 s capture
+[2026-04-22T11:55:59Z]   launcher: /workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+[2026-04-22T11:56:03Z]   /tmp/ue_launch.sh contents:
+    #!/bin/bash
+    set +e
+    export DISPLAY=:99
+    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+    export NVIDIA_VISIBLE_DEVICES=all
+    export NVIDIA_DRIVER_CAPABILITIES=all
+    echo "[ue] HOME=$HOME Documents=$(xdg-user-dir DOCUMENTS 2>/dev/null || echo NONE) DISPLAY=$DISPLAY"
+    cd "/workspace/Africa_Savannah/LinuxNoEditor"
+    exec timeout 600 "/workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh" \
+        -vulkan -ResX=1280 -ResY=720 -windowed \
+        -nosound -nosplash -unattended -nopause \
+        -log
+[2026-04-22T11:57:03Z]   [60s] last_log: Error [GENERAL | xrEnumerateInstanceExtensionProperties | OpenXR-Loader] : Failed querying extension properties
+[2026-04-22T11:58:03Z]   [120s] last_log: Error [GENERAL | xrEnumerateInstanceExtensionProperties | OpenXR-Loader] : Failed querying extension properties
+[2026-04-22T11:59:03Z]   [180s] last_log: Error [GENERAL | xrEnumerateInstanceExtensionProperties | OpenXR-Loader] : Failed querying extension properties
+[2026-04-22T12:00:03Z]   [240s] last_log: Error [GENERAL | xrEnumerateInstanceExtensionProperties | OpenXR-Loader] : Failed querying extension properties
+[2026-04-22T12:01:03Z]   [300s] last_log: Error [GENERAL | xrEnumerateInstanceExtensionProperties | OpenXR-Loader] : Failed querying extension properties
+[2026-04-22T12:01:03Z]   world did not load in 5 min
+[2026-04-22T12:01:06Z] STAGE 3 done — WORLD_OK=0
+[2026-04-22T12:01:43Z] STAGE 4: uploading results
+[2026-04-22T12:01:43Z]   WARNING: no usable demo produced
+[2026-04-22T12:01:43Z] STAGE 4 done
+[2026-04-22T12:01:43Z] STAGE 4.5: uploading environment metadata
+[2026-04-22T12:01:44Z] === ALL V11 STAGES COMPLETE (RENDER_OK=0, ENV=Africa_Savannah) ===
+[2026-04-22T12:01:44Z] === SELF-DESTROY (reason: all_done) ===

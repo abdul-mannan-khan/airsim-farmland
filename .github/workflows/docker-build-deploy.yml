@@ -1,0 +1,228 @@
+name: Build and Deploy AirSim Farmland Docker
+
+on:
+  push:
+    branches: [ main, develop ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Log in to Container Registry
+      if: github.event_name != 'pull_request'
+      uses: docker/login-action@v3
+      with:
+        registry: ${{ env.REGISTRY }}
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Extract metadata
+      id: meta
+      uses: docker/metadata-action@v5
+      with:
+        images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=semver,pattern={{version}}
+          type=semver,pattern={{major}}.{{minor}}
+          type=raw,value=latest,enable={{is_default_branch}}
+
+    - name: Build Docker image
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./Dockerfile
+        push: false
+        tags: ${{ steps.meta.outputs.tags }}
+        labels: ${{ steps.meta.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+        platforms: linux/amd64
+
+    - name: Test Docker image
+      run: |
+        # Load the built image
+        docker load < /tmp/docker-image.tar
+
+        # Run basic tests
+        docker run --rm --name test-container \
+          -d ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest \
+          /bin/bash -c "sleep 30"
+
+        # Test ROS2 installation
+        docker exec test-container /bin/bash -c "
+          source /opt/ros/humble/setup.bash &&
+          ros2 --help
+        "
+
+        # Test Python packages
+        docker exec test-container python3 -c "
+          import torch, cv2, numpy, airsim
+          print('All packages imported successfully')
+        "
+
+        # Stop test container
+        docker stop test-container
+
+    - name: Push Docker image
+      if: github.event_name != 'pull_request'
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./Dockerfile
+        push: true
+        tags: ${{ steps.meta.outputs.tags }}
+        labels: ${{ steps.meta.outputs.labels }}
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+        platforms: linux/amd64
+
+  deploy-to-vastai:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Deploy to Vast.ai Demo Instance
+      env:
+        VASTAI_API_KEY: ${{ secrets.VASTAI_API_KEY }}
+      run: |
+        # Install vast.ai CLI
+        pip install vastai
+
+        # Configure API key
+        vastai set api-key $VASTAI_API_KEY
+
+        # Search for available instances
+        INSTANCE_ID=$(vastai search offers \
+          'gpu_ram >= 10 ram >= 32 inet_down >= 100' \
+          --order-by=-score \
+          --format json | \
+          jq -r '.[0].id')
+
+        echo "Selected instance: $INSTANCE_ID"
+
+        # Create instance with our container
+        vastai create instance $INSTANCE_ID \
+          --image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest \
+          --disk 100 \
+          --ssh \
+          --args "-p 8080:8080 -p 5900:5900 -p 41451:41451"
+
+        # Get instance details
+        vastai show instances
+
+  security-scan:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      security-events: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+
+    - name: Upload Trivy scan results to GitHub Security tab
+      uses: github/codeql-action/upload-sarif@v2
+      with:
+        sarif_file: 'trivy-results.sarif'
+
+  performance-test:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Performance Benchmarks
+      run: |
+        # Run performance tests
+        docker run --rm \
+          --name perf-test \
+          ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest \
+          /bin/bash -c "
+            source /opt/ros/humble/setup.bash &&
+            source /workspace/install/setup.bash &&
+            python3 /workspace/test_system.py --performance
+          "
+
+    - name: Upload Performance Results
+      uses: actions/upload-artifact@v3
+      with:
+        name: performance-results
+        path: performance-results.json
+
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Generate Documentation
+      run: |
+        # Generate API documentation
+        docker run --rm \
+          -v ${{ github.workspace }}:/workspace \
+          python:3.10 \
+          /bin/bash -c "
+            pip install sphinx sphinx-rtd-theme &&
+            cd /workspace &&
+            sphinx-build -b html docs/ docs/_build/html
+          "
+
+    - name: Deploy Documentation to GitHub Pages
+      if: github.ref == 'refs/heads/main'
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./docs/_build/html
+
+  notification:
+    needs: [build-and-test, deploy-to-vastai]
+    runs-on: ubuntu-latest
+    if: always()
+
+    steps:
+    - name: Notify Success
+      if: needs.build-and-test.result == 'success' && needs.deploy-to-vastai.result == 'success'
+      run: |
+        echo "✅ AirSim Farmland deployment successful!"
+        echo "🌐 Access demo at: http://vast-instance:8080/vnc.html"
+        echo "📊 Monitor at: https://github.com/${{ github.repository }}/actions"
+
+    - name: Notify Failure
+      if: needs.build-and-test.result == 'failure' || needs.deploy-to-vastai.result == 'failure'
+      run: |
+        echo "❌ AirSim Farmland deployment failed!"
+        echo "🔍 Check logs at: https://github.com/${{ github.repository }}/actions"

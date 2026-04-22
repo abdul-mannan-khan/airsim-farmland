@@ -1,0 +1,10 @@
+# v8 working environment — FIX CONFIRMED
+env_name=Africa_Savannah
+env_source=https://github.com/Microsoft/AirSim/releases/download/v1.8.1/Africa_Savannah.zip
+env_root=/workspace/Africa_Savannah/LinuxNoEditor
+launcher=/workspace/Africa_Savannah/LinuxNoEditor/Africa_001.sh
+settings_json=/home/ue/Documents/AirSim/settings.json
+sim_mode=ComputerVision
+render_flags="-vulkan -ResX=1280 -ResY=720 -windowed -nosound -nosplash -unattended -nopause"
+result=fail
+generated_at=2026-04-22T10:26:00Z

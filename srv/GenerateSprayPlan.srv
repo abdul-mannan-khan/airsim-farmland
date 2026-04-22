@@ -1,0 +1,21 @@
+# Service to generate optimal spray plan based on crop health assessment
+# Request
+CropHealthArray crop_health_data     # Input health assessment
+FarmlandMap farmland_map            # Farm map and constraints
+geometry_msgs/Polygon[] target_areas # Specific areas to treat (optional)
+string[] available_chemicals        # Available chemicals for treatment
+float32 max_flight_time_min         # Maximum flight time per mission
+float32 chemical_capacity_l         # Chemical tank capacity
+bool optimize_for_time              # Optimize for time vs coverage
+bool weather_dependent              # Can delay for better weather
+string treatment_priority           # "disease", "pest", "nutrition", "all"
+
+---
+# Response
+SprayPlan spray_plan                # Generated spray plan
+bool success                        # Plan generation successful
+string message                     # Status/error message
+float32 planning_time_sec          # Time taken for planning
+float32 estimated_effectiveness    # Predicted treatment effectiveness (0-1)
+float32 estimated_cost             # Estimated cost
+string[] planning_warnings         # Any warnings about the plan
