@@ -549,11 +549,12 @@ except Exception as e:
     print(f"init pose set failed: {e}", flush=True)
 
 print("spawning wheat stalks via simSpawnObject...", flush=True)
-# v19f sanity test: 9 GIANT cylinders in 3×3 grid, 20m apart, 20m tall.
-# If these aren't visible at orbit radius 40 m alt 30 m, spawning is broken.
-STALK_ROWS = 3
-STALK_COLS = 3
-SPACING_M  = 20.0   # 20 m between giants
+# v19g — sanity confirmed (giant cylinders visible). Scale to a dense
+# "wheat field": 30 × 30 = 900 cylinders, ~50 cm dia × 3 m tall, packed
+# tight at 1.5 m spacing → 45 m × 45 m wheat patch.
+STALK_ROWS = 30
+STALK_COLS = 30
+SPACING_M  = 1.5
 half = STALK_ROWS * SPACING_M / 2.0
 
 asset_candidates = [
@@ -602,9 +603,9 @@ if resolved_asset:
                 # placeholder UE location, then use simSetObjectPose (which
                 # uses AirSim NED coords) to move to our desired position.
                 target_pose = airsim.Pose(
-                    airsim.Vector3r(x + rx, y + ry, -10.0),  # 10m UP NED
+                    airsim.Vector3r(x + rx, y + ry, -1.5),  # 1.5m UP NED
                     airsim.to_quaternion(0, 0, yaw))
-                scale = airsim.Vector3r(5.0, 5.0, 20.0)  # 5m dia × 20m tall — can't miss
+                scale = airsim.Vector3r(0.5, 0.5, 3.0)  # 50 cm dia × 3 m tall stalk
                 name = client.simSpawnObject(
                     f"wheat_{r:03d}_{c:03d}",
                     resolved_asset,
@@ -638,13 +639,11 @@ total = 1800
 start = time.time()
 last_status = start
 kept = 0
-# v19: camera tighter + lower to frame the wheat patch.
-# NED coordinate system: +X north, +Y east, +Z DOWN.
-# So negative Z = up; pitch in radians — negative pitch = looking down.
-PITCH_DOWN = math.radians(-25.0)   # gentler pitch — want to see stalks, not tops
-ALT_UP     = 30.0                  # 30 m (down from 60) so stalks fill frame
-ORBIT_R    = 40.0                  # 40 m (down from 80)
-YAW_RATE   = 0.08                  # rad/s — faster to see more in 60s
+# v19g: even closer / lower for dense wheat shot.
+PITCH_DOWN = math.radians(-30.0)   # look down at the field
+ALT_UP     = 15.0                  # 15 m altitude — wheat fills frame
+ORBIT_R    = 28.0                  # 28 m radius — close to wheat patch
+YAW_RATE   = 0.10                  # rad/s — faster orbit, more variety
 for i in range(total):
     t = i / 30.0
     x = ORBIT_R * math.cos(YAW_RATE * t)
